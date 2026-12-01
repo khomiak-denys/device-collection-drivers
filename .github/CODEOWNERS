@@ -1,0 +1,10 @@
+# Default owner for everything in the repository
+*       @khomiak-denys
+
+# Per-area owners (adjust when more maintainers join)
+/src/common/    @khomiak-denys
+/src/displays/  @khomiak-denys
+/src/sensors/   @khomiak-denys
+/src/actuators/ @khomiak-denys
+/src/input/     @khomiak-denys
+/src/memory/    @khomiak-denys
