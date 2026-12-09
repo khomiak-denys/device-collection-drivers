@@ -167,3 +167,30 @@ hal_adc_t stm32_port_adc(stm32_adc_ctx_t *ctx, ADC_HandleTypeDef *hadc, uint32_t
     hal_adc_t a = {.ctx = ctx, .read_mv = port_adc_read_mv};
     return a;
 }
+
+#ifdef HAL_SPI_MODULE_ENABLED
+static bool port_spi_transfer(void *vctx, const uint8_t *tx, uint8_t *rx, size_t len) {
+    stm32_spi_ctx_t *ctx = (stm32_spi_ctx_t *)vctx;
+    HAL_StatusTypeDef st;
+    if (len == 0u) {
+        return true;
+    }
+    if (tx != NULL && rx != NULL) {
+        st = HAL_SPI_TransmitReceive(ctx->hspi, (uint8_t *)tx, rx, (uint16_t)len, ctx->timeout_ms);
+    } else if (tx != NULL) {
+        st = HAL_SPI_Transmit(ctx->hspi, (uint8_t *)tx, (uint16_t)len, ctx->timeout_ms);
+    } else if (rx != NULL) {
+        st = HAL_SPI_Receive(ctx->hspi, rx, (uint16_t)len, ctx->timeout_ms);
+    } else {
+        return false;
+    }
+    return st == HAL_OK;
+}
+
+hal_spi_t stm32_port_spi(stm32_spi_ctx_t *ctx, SPI_HandleTypeDef *hspi, uint32_t timeout_ms) {
+    ctx->hspi = hspi;
+    ctx->timeout_ms = timeout_ms ? timeout_ms : 100u;
+    hal_spi_t s = {.ctx = ctx, .transfer = port_spi_transfer};
+    return s;
+}
+#endif

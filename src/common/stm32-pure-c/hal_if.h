@@ -51,6 +51,15 @@ typedef struct {
     uint32_t (*read_mv)(void *ctx);
 } hal_adc_t;
 
+typedef struct {
+    void *ctx;
+    /*
+     * Full-duplex SPI transfer of `len` bytes (CS/NSS is controlled by the driver).
+     * `tx` may be NULL (clocks out 0x00 dummy bytes); `rx` may be NULL (ignores MISO).
+     */
+    bool (*transfer)(void *ctx, const uint8_t *tx, uint8_t *rx, size_t len);
+} hal_spi_t;
+
 #ifdef __cplusplus
 }
 #endif
