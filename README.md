@@ -14,17 +14,21 @@ Ready-to-use drivers for common peripherals, in two flavours:
 │   ├── common/stm32-pure-c/       # hal_if.h (HAL callbacks) + stm32_hal_port.{h,c}
 │   ├── displays/
 │   │   ├── ssd1306/               # 128x64 OLED (I2C)
-│   │   └── lcd1602/               # 16x2 character LCD (PCF8574 I2C backpack)
+│   │   ├── lcd1602/               # 16x2 character LCD (PCF8574 I2C backpack)
+│   │   └── seg7_5641as/           # 5641AS 4-digit 7-segment LED display (CC)
 │   ├── sensors/
 │   │   ├── hcsr04/                # ultrasonic distance sensor
-│   │   └── mq3/                   # alcohol gas sensor (analog)
+│   │   ├── mq3/                   # alcohol gas sensor (analog)
+│   │   └── bmp280/                # Bosch BMP280 pressure & temperature sensor (I2C)
 │   ├── actuators/
 │   │   └── sg90/                  # micro servo (50 Hz PWM)
 │   ├── input/
 │   │   └── rotary_encoder/        # KY-040 quadrature encoder + button
-│   └── memory/
-│       ├── at24c02/               # AT24C02 EEPROM (A2/A1/A0, WP pin)
-│       └── eeprom_24lc02/         # 24LC02B EEPROM
+│   ├── memory/
+│   │   ├── at24c02/               # AT24C02 EEPROM (A2/A1/A0, WP pin)
+│   │   └── eeprom_24lc02/         # 24LC02B EEPROM
+│   └── rfid/
+│       └── mfrc522/               # MFRC522 (RC522) 13.56 MHz RFID/NFC reader (SPI)
 ├── .github/CODEOWNERS
 ├── AGENTS.md                      # rules for AI agents working in this repo
 ├── CONTRIBUTING.md
@@ -48,12 +52,15 @@ Every device folder has the same shape:
 | :--- | :--- | :--- | :--- |
 | displays | SSD1306 OLED 128x64 | I2C `0x3C/0x3D` | [README](src/displays/ssd1306/README.md) |
 | displays | LCD1602 + PCF8574 | I2C `0x27/0x3F` | [README](src/displays/lcd1602/README.md) |
+| displays | 5641AS 4-digit 7-seg | 12x GPIO (multiplexed) | [README](src/displays/seg7_5641as/README.md) |
 | sensors | HC-SR04 | 2x GPIO (TRIG/ECHO) | [README](src/sensors/hcsr04/README.md) |
 | sensors | MQ-3 | ADC (+ optional DO) | [README](src/sensors/mq3/README.md) |
+| sensors | BMP280 | I2C `0x76/0x77` | [README](src/sensors/bmp280/README.md) |
 | actuators | SG90 servo | PWM 50 Hz | [README](src/actuators/sg90/README.md) |
 | input | KY-040 rotary encoder | 3x GPIO | [README](src/input/rotary_encoder/README.md) |
 | memory | AT24C02 | I2C `0x50..0x57` | [README](src/memory/at24c02/README.md) |
 | memory | 24LC02B | I2C `0x50` | [README](src/memory/eeprom_24lc02/README.md) |
+| rfid | MFRC522 (RC522) | SPI Mode 0 / I2C `0x28` | [README](src/rfid/mfrc522/README.md) |
 
 ## Quick start
 
